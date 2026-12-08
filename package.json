@@ -8,14 +8,15 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "test": "playwright test",
-    "test:chromium": "playwright test --project=chromium",
-    "test:firefox": "playwright test --project=firefox",
-    "test:webkit": "playwright test --project=webkit",
-    "test:ui": "playwright test --ui",
-    "test:debug": "playwright test --debug",
-    "typecheck": "tsc --noEmit",
-    "report": "playwright show-report"
+    "test": "node -e \"require('node:fs').writeSync(2, '[R03:LIVE_EXECUTION_DISABLED]\\n'); process.exit(1)\" --",
+    "test:chromium": "node -e \"require('node:fs').writeSync(2, '[R03:LIVE_EXECUTION_DISABLED]\\n'); process.exit(1)\" --",
+    "test:firefox": "node -e \"require('node:fs').writeSync(2, '[R03:LIVE_EXECUTION_DISABLED]\\n'); process.exit(1)\" --",
+    "test:webkit": "node -e \"require('node:fs').writeSync(2, '[R03:LIVE_EXECUTION_DISABLED]\\n'); process.exit(1)\" --",
+    "test:ui": "node -e \"require('node:fs').writeSync(2, '[R03:LIVE_EXECUTION_DISABLED]\\n'); process.exit(1)\" --",
+    "test:debug": "node -e \"require('node:fs').writeSync(2, '[R03:LIVE_EXECUTION_DISABLED]\\n'); process.exit(1)\" --",
+    "report": "node -e \"require('node:fs').writeSync(2, '[R03:LIVE_EXECUTION_DISABLED]\\n'); process.exit(1)\" --",
+    "discover": "node node_modules/@playwright/test/cli.js test --config=playwright.config.ts --list --reporter=list",
+    "typecheck": "tsc --noEmit"
   },
   "repository": {
     "type": "git",

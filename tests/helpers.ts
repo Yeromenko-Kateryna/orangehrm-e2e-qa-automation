@@ -1,4 +1,15 @@
-import { expect, type Page, type Locator, type Response } from '@playwright/test';
+import { expect, test as base, type Page, type Locator, type Response } from '@playwright/test';
+
+function refuseLiveExecution(): void {
+  throw new Error('[R03:ADMISSION_REFUSED]');
+}
+
+// Override page without requesting a browser, context, or the original fixture.
+export const test = base.extend({
+  page: async ({}) => {
+    refuseLiveExecution();
+  },
+});
 
 export const LOGIN_PATH = '/web/index.php/auth/login';
 export const DASHBOARD_URL = /\/dashboard\/index/;
@@ -16,6 +27,7 @@ export const LEAVE_LIST_URL = /\/leave\/viewLeaveList/;
  * expires sessions during active use (risk R-016).
  */
 export async function login(page: Page): Promise<void> {
+  refuseLiveExecution();
   await page.goto(LOGIN_PATH);
   await page.getByRole('textbox', { name: 'Username' }).fill(process.env.DEMO_USERNAME!);
   await page.getByRole('textbox', { name: 'Password' }).fill(process.env.DEMO_PASSWORD!);

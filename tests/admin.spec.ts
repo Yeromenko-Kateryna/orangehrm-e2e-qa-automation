@@ -1,5 +1,5 @@
-import { test, expect } from '@playwright/test';
-import { login, openSystemUsers, fieldGroup, selectOption, tableColumnTexts } from './helpers';
+import { expect } from '@playwright/test';
+import { test, login, openSystemUsers, fieldGroup, selectOption, tableColumnTexts } from './helpers';
 
 /* Column order in the System Users results table.
    Index 0 is the row selection checkbox and holds no text. */

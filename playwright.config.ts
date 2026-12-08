@@ -1,60 +1,50 @@
-import { defineConfig, devices } from '@playwright/test';
-import dotenv from 'dotenv';
+const discoveryArgs = ['test', '--config=playwright.config.ts', '--list', '--reporter=list'];
+const actualArgs = process.argv.slice(2);
+const projectDir = __dirname.replaceAll('\\', '/');
+const launcher = process.argv[1]?.replaceAll('\\', '/');
+const hasStartupOverride = Object.keys(process.env).some((name) =>
+  /^(?:PW|PLAYWRIGHT_|NODE_|BABEL_|TS_NODE_|DEBUG(?:_|$))/i.test(name),
+);
 
-dotenv.config();
+if (
+  launcher !== projectDir + '/node_modules/@playwright/test/cli.js' ||
+  process.cwd().replaceAll('\\', '/') !== projectDir ||
+  process.execArgv.length !== 0 ||
+  hasStartupOverride ||
+  actualArgs.length !== discoveryArgs.length ||
+  discoveryArgs.some((arg, index) => arg !== actualArgs[index])
+) {
+  require('node:fs').writeSync(2, '[R03:ADMISSION_REFUSED]\n');
+  process.exit(1);
+}
 
-/**
- * Playwright configuration for the OrangeHRM public demo.
- *
- * The target environment is shared and read-only for this project.
- * Tests must not create, modify or delete application data.
- */
+const { defineConfig, devices } = require('@playwright/test') as typeof import('@playwright/test');
+
 export default defineConfig({
   testDir: './tests',
-
-  /* Keep execution sequential to avoid overloading the shared public demo. */
   fullyParallel: false,
-
-  /* Fail the build if test.only was accidentally committed. */
-  forbidOnly: !!process.env.CI,
-
-  /* Retry once in CI for diagnostics in the unstable public environment. */
-  retries: process.env.CI ? 1 : 0,
-
+  forbidOnly: true,
+  retries: 0,
   workers: 1,
   timeout: 90_000,
+  reporter: 'list',
+  captureGitInfo: { commit: false, diff: false },
 
-  reporter: 'html',
-
-  /* The public demo can respond slowly under load. */
   expect: {
     timeout: 20_000,
   },
 
   use: {
-    baseURL: process.env.BASE_URL,
-
-    /* Preserve evidence for every failed test, including local runs. */
-    trace: 'retain-on-failure',
-    screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
-
+    trace: 'off',
+    screenshot: 'off',
+    video: 'off',
     actionTimeout: 30_000,
     navigationTimeout: 60_000,
   },
 
   projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
   ],
 });

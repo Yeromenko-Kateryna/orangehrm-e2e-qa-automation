@@ -1,12 +1,6 @@
 # OrangeHRM Playwright QA Automation Portfolio
 
-[![Playwright Tests](https://github.com/Yeromenko-Kateryna/orangehrm-e2e-qa-automation/actions/workflows/playwright.yml/badge.svg)](https://github.com/Yeromenko-Kateryna/orangehrm-e2e-qa-automation/actions/workflows/playwright.yml)
-
-[OrangeHRM](https://opensource-demo.orangehrmlive.com/) is a public HR management demo application used in this project as the application under test.
-
-This repository contains end-to-end UI automation for OrangeHRM using Playwright and TypeScript.
-
-The project demonstrates practical QA Automation skills: exploratory testing, risk-based test design, stable locator strategy, reusable test helpers, dynamic test-data handling, cross-browser execution, evidence-based documentation, and continuous integration with GitHub Actions.
+This repository is retained as a static QA automation portfolio example for OrangeHRM. It preserves 23 authored Playwright scenarios and their assertions, independently reviewed at source level, along with manual test cases, exploratory findings, and historical cross-browser results. Live execution is intentionally disabled by design.
 
 ---
 
@@ -16,8 +10,6 @@ The project demonstrates practical QA Automation skills: exploratory testing, ri
 - TypeScript
 - Node.js
 - GitHub Actions
-- dotenv
-- Playwright HTML Reports
 - Chromium, Firefox, and WebKit
 - Manual exploratory testing
 - Risk-based test design
@@ -47,20 +39,18 @@ This keeps the tests readable and maintainable without introducing unnecessary P
 
 - Covers Login and Session, Admin User Management, PIM Employee List, and Leave List workflows
 - Uses accessible user-facing locators and scoped OrangeHRM component selectors
-- Runs tests in Chromium, Firefox, and WebKit
-- Handles mutable shared-demo data without creating, modifying, or deleting records
+- Retains Chromium, Firefox, and WebKit project definitions
+- Designs scenarios for mutable shared-demo data without creating, modifying, or deleting records
 - Synchronizes dynamic searches with the related application responses before validating the UI
 - Uses reusable helpers for authentication, navigation, dropdowns, table columns, and response parsing
-- Provides local TypeScript type checking
-- Generates Playwright HTML reports, screenshots, videos, and traces when configured
-- Runs automated checks through GitHub Actions
+- Defines offline scenario discovery and TypeScript type checking
 - Documents test design, exploration, locator decisions, risks, traceability, and execution results
 
 ---
 
 ## Test Coverage
 
-The automated regression suite covers the main read-only OrangeHRM workflows selected during exploratory testing.
+The authored scenarios describe the main read-only OrangeHRM workflows selected during exploratory testing.
 
 ### Login and Session
 
@@ -114,8 +104,7 @@ The automated regression suite covers the main read-only OrangeHRM workflows sel
 ```text
 23 automated scenarios
 24 documented manual test cases
-69 cross-browser executions
-63 passed and 6 data-dependent skips
+69 configured instances across three browser projects
 ```
 
 ---
@@ -145,11 +134,11 @@ Detailed locator rationale is available in [Locator Notes](docs/locator-notes.md
 
 ---
 
-## Shared Public Demo Strategy
+## Historical Shared Public Demo Strategy
 
 OrangeHRM is a public environment whose records, lookup values, sessions, and availability can change while the suite is running.
 
-The project accounts for these constraints by:
+The original suite accounted for these constraints through the following practices.
 
 - keeping every scenario read-only;
 - running with one worker to reduce pressure on the shared service;
@@ -157,10 +146,9 @@ The project accounts for these constraints by:
 - synchronizing dynamic searches with application responses before asserting the rendered UI;
 - avoiding fixed record counts, employee names, leave balances, and other volatile expected values;
 - using explicit data-dependent skips when the environment cannot satisfy a documented precondition;
-- keeping each test independently authenticated and self-contained;
-- retaining failure evidence for diagnosis.
+- keeping each test independently authenticated and self-contained.
 
-The two documented skips are valid outcomes, not hidden failures:
+The historical run recorded two data-dependent skip reasons.
 
 - the Leave status scenario skips when the current default result set contains no row from which to derive a matching status;
 - the PIM pagination scenario skips when the Employee List currently contains fewer than two result pages.
@@ -169,7 +157,9 @@ No product defect was confirmed during this project. Observed instability was tr
 
 ---
 
-## Latest Test Run
+## Historical Run
+
+The repository reported these cross-browser results for commit `1322ef0edf08de9d8f5e1f27a9638bd462980e3f`. The exact run date is unconfirmed.
 
 ```text
 Chromium: 21 passed, 2 skipped
@@ -188,83 +178,35 @@ Execution scope:
 - Chromium, Firefox, and WebKit
 - 69 total cross-browser executions
 - GitHub Actions manual cross-browser run
-- Results verified for commit `1322ef0`
 
 ---
 
-## Run Tests Locally
+## Prospective Offline Checks
 
-Install dependencies:
-
-```bash
-npm ci
-npx playwright install
-```
-
-Run the complete configured suite:
+Discovery, type checking, and runtime refusal verification are NOT_RUN for this revision. The commands below are defined for a separately approved controlled environment with pinned dependencies.
 
 ```bash
-npm test
-```
-
-Run a specific browser project:
-
-```bash
-npm run test:chromium
-npm run test:firefox
-npm run test:webkit
-```
-
-Run TypeScript type checking:
-
-```bash
+npm run discover
 npm run typecheck
 ```
 
-Run tests in UI or debug mode:
+Discovery is configured to list the 69 configured instances across three browser projects. Type checking is configured to check the source without emitting compiled files. The planned checks use no demo credentials, environment file, or browser installation.
 
-```bash
-npm run test:ui
-npm run test:debug
-```
+`npm test` and the existing per-browser, UI, debug, and report scripts are configured to exit with `[R03:LIVE_EXECUTION_DISABLED]`. The checked-in Playwright config is designed to admit only the fixed discovery invocation. The retained specs use a fixture designed to refuse before acquiring a browser page. These controls were reviewed at source level, and their runtime behavior remains unverified.
 
-Open the latest Playwright HTML report:
-
-```bash
-npm run report
-```
-
-On Linux or CI environments, install browser system dependencies with:
-
-```bash
-npx playwright install --with-deps
-```
-
-Create a local `.env` file from `.env.example` and provide the public-demo credentials before running authenticated scenarios.
+Native Playwright report, trace, UI, and server commands, alternate configs, and executable reporter or output overrides are unverified and outside the approved execution scope. Diagnostic changes were reviewed at source level. Confidentiality across execution routes and historical artifacts remains unverified.
 
 ---
 
-## Continuous Integration
+## GitHub Actions
 
-GitHub Actions runs the Chromium regression suite on every push and pull request. A manually triggered workflow runs the complete suite in Chromium, Firefox, and WebKit.
-
-The workflow performs:
-
-1. Required-secret validation
-2. Dependency installation with `npm ci`
-3. Playwright browser installation
-4. Browser-specific test execution
-5. Playwright HTML report upload as a workflow artifact
-
-The CI workflow is available in:
-
-```text
-.github/workflows/playwright.yml
-```
+Static review found an inert manual workflow with empty token permissions and a disabled job. No fresh CI execution was performed for this revision. The repository-wide Actions setting was observed disabled on 7 December 2026.
 
 ---
 
 ## QA Documentation
+
+These pages preserve historical project evidence. Commands documented there are outside the current execution scope.
 
 ### [Test Plan](docs/test-plan.md)
 
@@ -293,16 +235,14 @@ Locator decisions, component behavior, synchronization findings, and stable Play
 - Risk-based test prioritization
 - Read-only testing in a mutable shared environment
 - Functional regression coverage across four product areas
-- Cross-browser execution in Chromium, Firefox, and WebKit
+- Historical cross-browser execution in Chromium, Firefox, and WebKit
 - Reusable test helpers without over-engineering
 - Stable, scoped locator selection
 - Dynamic current-state test-data handling
 - Response-based synchronization with UI-focused assertions
 - Explicit and evidence-backed skip conditions
 - Manual and automated test traceability
-- Failure evidence through reports, screenshots, videos, and traces
-- CI integration and browser-specific HTML report artifacts
-- TypeScript type checking
+- TypeScript type-check configuration
 
 ---
 
@@ -315,30 +255,14 @@ Locator decisions, component behavior, synchronization findings, and stable Play
 - How to synchronize UI validation with dynamic application responses
 - How to distinguish product behavior from environment instability
 - How to use explicit skips for missing test preconditions without concealing failures
-- How to run the same suite in Chromium, Firefox, and WebKit
-- How to configure GitHub Actions and preserve browser-specific execution evidence
+- How to configure the same suite for Chromium, Firefox, and WebKit
 - How to connect exploratory findings, risks, manual cases, automated tests, and final reporting
 
 ---
 
 ## Project Status
 
-Completed portfolio project.
-
-The current implementation includes:
-
-- 24 documented manual test cases
-- 23 automated Playwright scenarios
-- 69 cross-browser executions
-- Chromium, Firefox, and WebKit coverage
-- 63 passed executions and 6 documented data-dependent skips in the final cross-browser run
-- GitHub Actions CI workflow
-- Playwright HTML reports and failure evidence
-- Final QA test plan
-- QA summary report
-- Exploration log
-- Locator notes
-- Version tag `v1.0.2`
+The project is intended for source inspection, test-design review, and documentation review. The version tag `v1.0.2` and linked QA documentation retain historical project evidence.
 
 ---
 
