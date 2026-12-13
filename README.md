@@ -1,273 +1,148 @@
-# OrangeHRM Playwright QA Automation Portfolio
+<p align="center">
+  <img src="./assets/project-banner.svg" width="100%" alt="OrangeHRM Playwright QA — Static UI QA and Test Design">
+</p>
 
-This repository is retained as a static QA automation portfolio example for OrangeHRM. It preserves 23 authored Playwright scenarios and their assertions, independently reviewed at source level, along with manual test cases, exploratory findings, and historical cross-browser results. Live execution is intentionally disabled by design.
+<h3>Project Overview<br><img src="./assets/divider.svg" width="100%" alt=""></h3>
 
----
+How can a UI test suite validate business workflows when shared records, lookup values and available results can change between interactions?
 
-## Tech Stack
+This personal learning project uses Playwright and TypeScript to design tests for the external OrangeHRM HR management demo. It connects exploratory observations, prioritized manual cases, feature-based automation and historical cross-browser evidence across Login and Session, Admin User Management, PIM Employee List and Leave List.
 
-- Playwright
-- TypeScript
-- Node.js
-- GitHub Actions
-- Chromium, Firefox, and WebKit
-- Manual exploratory testing
-- Risk-based test design
+**Showcase scope:** Supporting, non-executable code-and-evidence case study at the accepted technical revision [455f9d0](https://github.com/Yeromenko-Kateryna/orangehrm-e2e-qa-automation/commit/455f9d0f274cb198e87def23b57bc67e4da0ec30). The current source contains execution-refusal controls; their runtime behavior is not verified. Do not execute project commands, access the demo for testing, install dependencies, configure credentials, re-enable Actions or dispatch workflows under this showcase scope. Execution remains suspended pending separate authorization and admission.
 
----
+<h3>QA Engineering Focus<br><img src="./assets/divider.svg" width="100%" alt=""></h3>
 
-## Test Automation Architecture
+- **Risk-based test design:** derive expected behavior from exploratory observations where formal requirements are unavailable; connect priorities, test cases, risks and automation decisions.
+- **Functional UI coverage:** session boundaries, search criteria, filters, empty results, autocomplete, reset and pagination.
+- **Locator design:** accessible roles and visible names where available, scoped field groups and custom component selectors where accessible relationships are insufficient.
+- **Dynamic test data:** derive selected lookup values from current application state instead of assuming fixed shared records or result counts.
+- **Synchronization and test oracles:** selected PIM and Leave searches correlate collection responses with UI assertions; table snapshots avoid repeated reads of a changing result set.
+- **Evidence-based automation decisions:** conditional skips for missing data preconditions and a manual-only sorting case where a stable exact ordering oracle was not established.
 
-The project uses a feature-based test structure.
-
-```text
-tests/
-├── login.spec.ts
-├── admin.spec.ts
-├── pim.spec.ts
-├── leave.spec.ts
-└── helpers.ts
-```
-
-Each specification covers one product area, while repeated workflows such as authentication, navigation, field scoping, dropdown interaction, and response synchronization are kept in shared helpers.
-
-This keeps the tests readable and maintainable without introducing unnecessary Page Object Model abstraction for a portfolio-sized project.
-
----
-
-## Features
-
-- Covers Login and Session, Admin User Management, PIM Employee List, and Leave List workflows
-- Uses accessible user-facing locators and scoped OrangeHRM component selectors
-- Retains Chromium, Firefox, and WebKit project definitions
-- Designs scenarios for mutable shared-demo data without creating, modifying, or deleting records
-- Synchronizes dynamic searches with the related application responses before validating the UI
-- Uses reusable helpers for authentication, navigation, dropdowns, table columns, and response parsing
-- Defines offline scenario discovery and TypeScript type checking
-- Documents test design, exploration, locator decisions, risks, traceability, and execution results
-
----
-
-## Test Coverage
-
-The authored scenarios describe the main read-only OrangeHRM workflows selected during exploratory testing.
-
-### Login and Session
-
-- Login Page element validation
-- Login with valid credentials
-- Authenticated session persistence after refresh
-- Logout validation
-- Protected-page access validation after logout
-
-### Admin User Management
-
-- System Users Page visibility
-- Username filtering
-- User-role filtering
-- User-status filtering
-- Empty-result validation for a non-existing username
-- Resetting System Users search criteria
-
-### PIM Employee List
-
-- Employee List Page visibility
-- Employee ID filtering
-- Employment-status filtering using current environment data
-- Empty-result validation for a non-existing employee ID
-- Employee Name autocomplete validation
-- Resetting Employee List search criteria
-- Pagination navigation when multiple result pages are available
-
-### Leave List
-
-- Leave List Page visibility and default filters
-- Required leave-status validation
-- Leave-status filtering when matching shared data is available
-- Empty-result validation for a status without matching records
-- Restoring default Leave List filters with Reset
-
-### Manual-Only Coverage
-
-- Employee ID column sorting remains manual because an exact stable sort rule could not be confirmed reliably in the changing public dataset.
-
-### Coverage Summary
-
-| Area | Automated Scenarios |
-|---|---:|
-| Login and Session | 5 |
-| Admin User Management | 6 |
-| PIM Employee List | 7 |
-| Leave List | 5 |
-| **Automated Total** | **23** |
+<h3>Test Architecture<br><img src="./assets/divider.svg" width="100%" alt=""></h3>
 
 ```text
-23 automated scenarios
-24 documented manual test cases
-69 configured instances across three browser projects
+Playwright configuration (source-level discovery gate)
+  -> Chromium / Firefox / WebKit project definitions
+  -> Four feature-based specifications (23 definitions)
+      Login | Admin | PIM | Leave
+  -> Shared helpers and page fixture (refusal by design)
+  -> Retained UI scenario bodies for static inspection
+      External OrangeHRM demo (execution not authorized)
 ```
 
----
+This is a logical view of the retained source, not a current execution pipeline. The shared fixture is designed to refuse before acquiring a browser page; live test scripts are configured to refuse, and the checked-in config is designed to admit only a fixed discovery invocation. The retained UI test bodies demonstrate intended scenario logic, not verified reachability or successful execution of the corrected suite. See the [Playwright configuration](./playwright.config.ts), [script definitions](./package.json) and [shared helpers](./tests/helpers.ts).
 
-## Locator Strategy
+<h3>Verification Highlights<br><img src="./assets/divider.svg" width="100%" alt=""></h3>
 
-The test suite uses stable and readable selectors.
+#### Configured coverage
 
-- Prefer accessible roles, names, and visible user-facing text.
-- Scope repeated controls to their labeled field group or open component.
-- Use OrangeHRM component classes only when no reliable accessible relationship is available.
-- Avoid brittle position-based selectors and unscoped page-wide option queries.
-- Keep assertions focused on visible user behavior.
+| Area | Authored scenarios | Manual cases |
+| --- | ---: | ---: |
+| Login and Session | 5 | 5 |
+| Admin User Management | 6 | 6 |
+| PIM Employee List | 7 | 8 |
+| Leave List | 5 | 5 |
+| **Total** | **23** | **24** |
 
-Examples:
+Three configured browser projects give **69 configured instances**. These are source/configuration counts, not fresh discovery or passing executions. The 24 documented manual cases describe the selected scope, not full product coverage. `TC-PIM-008` (Employee ID sorting) remains manual-only because a stable exact ordering rule could not be established in the changing public dataset.
 
-```ts
-page.getByRole('button', { name: 'Search' });
-fieldGroup(page, 'Employment Status').locator('.oxd-select-text');
-page.locator('.oxd-select-dropdown').getByRole('option', {
-  name: status,
-  exact: true,
-});
-```
+#### Historical cross-browser evidence
 
-Detailed locator rationale is available in [Locator Notes](docs/locator-notes.md).
+The repository reports the following manual cross-browser result for the earlier revision [1322ef0](https://github.com/Yeromenko-Kateryna/orangehrm-e2e-qa-automation/commit/1322ef0edf08de9d8f5e1f27a9638bd462980e3f). The exact cross-browser run date and native run identity are unconfirmed.
 
----
+| Browser | Reported passed | Reported skipped | Reported failed | Reported flaky |
+| --- | ---: | ---: | ---: | ---: |
+| Chromium | 21 | 2 | 0 | 0 |
+| Firefox | 21 | 2 | 0 | 0 |
+| WebKit | 21 | 2 | 0 | 0 |
+| **Total** | **63** | **6** | **0** | **0** |
 
-## Historical Shared Public Demo Strategy
+The two reported skipped scenarios were `TC-LEAVE-003` (no current matching-data starting row) and `TC-PIM-007` (fewer than two result pages). A skip does not count as a successful verification of the scenario. The retained source contains six conditional skip declarations across PIM and Leave; the two historical skip reasons do not describe every possible skip branch. See the [QA Summary Report](./docs/qa-summary-report.md) and [Exploration Log](./docs/exploration-log.md).
 
-OrangeHRM is a public environment whose records, lookup values, sessions, and availability can change while the suite is running.
+**Separate CI evidence:** GitHub metadata for the later historical revision [f0c9add](https://github.com/Yeromenko-Kateryna/orangehrm-e2e-qa-automation/commit/f0c9addcb01a5b022da7703b6319ebd716898f33) confirms successful Chromium execution in [run 33075148904](https://github.com/Yeromenko-Kateryna/orangehrm-e2e-qa-automation/actions/runs/33075148904) and successful Chromium, Firefox and WebKit jobs in [run 33076272141](https://github.com/Yeromenko-Kateryna/orangehrm-e2e-qa-automation/actions/runs/33076272141) on 27 August 2026. Job logs returned HTTP 410 and artifact listings were empty during the prior audit; exact test outcomes and retries for those runs remain unknown. The reported 63/6 result is not reassigned to these runs or to the current source.
 
-The original suite accounted for these constraints through the following practices.
+#### Test design example
 
-- keeping every scenario read-only;
-- running with one worker to reduce pressure on the shared service;
-- deriving suitable search values from the current application state;
-- synchronizing dynamic searches with application responses before asserting the rendered UI;
-- avoiding fixed record counts, employee names, leave balances, and other volatile expected values;
-- using explicit data-dependent skips when the environment cannot satisfy a documented precondition;
-- keeping each test independently authenticated and self-contained.
+A changing lookup table can make a hard-coded filter test invalid without indicating a product defect. The retained PIM employment-status scenario selects current configured values, uses a corresponding collection response to assess whether matching data exists, and checks the rendered result. The Leave scenarios also use response synchronization and explicit data-dependent conditions. These are scoped design examples; not every scenario has the same synchronization or oracle strength. Historical exploration did not confirm a product defect within the selected scope; that is not evidence that the product is defect-free.
 
-The historical run recorded two data-dependent skip reasons.
+<h3>Explore the Project<br><img src="./assets/divider.svg" width="100%" alt=""></h3>
 
-- the Leave status scenario skips when the current default result set contains no row from which to derive a matching status;
-- the PIM pagination scenario skips when the Employee List currently contains fewer than two result pages.
+**Test design and evidence**
 
-No product defect was confirmed during this project. Observed instability was treated as an environment risk unless reproducible product evidence showed otherwise.
+- [Test Plan](./docs/test-plan.md) — scope, risk-based strategy, environment constraints and traceability.
+- [Manual Test Cases](./docs/test-cases.md) — prioritized cases with preconditions, steps, expected results and automation mapping.
+- [Exploration Log](./docs/exploration-log.md) — observed behavior, investigated conditions, environment risks and historical execution context.
+- [Locator Notes](./docs/locator-notes.md) — field scoping, custom controls, table snapshots and synchronization decisions.
+- [QA Summary Report](./docs/qa-summary-report.md) — reported historical results, skip rationale and remaining risks.
 
----
+**Automation implementation**
 
-## Historical Run
+- [Login and Session](./tests/login.spec.ts) — page visibility, login, refresh, logout and protected-page navigation after logout.
+- [Admin User Management](./tests/admin.spec.ts) — username, role and status filters, empty results and reset.
+- [PIM Employee List](./tests/pim.spec.ts) — ID and employment-status filtering, autocomplete, reset and pagination.
+- [Leave List](./tests/leave.spec.ts) — defaults, required status, matching and empty results, reset.
+- [Shared helpers](./tests/helpers.ts) — feature preparation, scoped locators, response matching and refusal fixture; [CI workflow](./.github/workflows/playwright.yml) — inert manual placeholder, not a live execution route.
 
-The repository reported these cross-browser results for commit `1322ef0edf08de9d8f5e1f27a9638bd462980e3f`. The exact run date is unconfirmed.
+Historical documentation is provided for inspection. Its instructions, former quality conclusions and historical execution descriptions do not authorize execution or establish current safety.
 
-```text
-Chromium: 21 passed, 2 skipped
-Firefox: 21 passed, 2 skipped
-WebKit: 21 passed, 2 skipped
+<h3>Technology Stack<br><img src="./assets/divider.svg" width="100%" alt=""></h3>
 
-63 passed
-6 data-dependent skips
-0 failed
-0 flaky
-```
+`Playwright` · `TypeScript` · `Node.js 24` (declared range) · `Chromium` · `Firefox` · `WebKit` · `GitHub Actions` (historical / inert current workflow)
 
-Execution scope:
+Feature-based specs, shared helpers, scoped locators, conditional data preconditions and manual-to-automation traceability. The presence of a lockfile, browser definitions and configured checks does not establish a reproducible installation.
 
-- 23 automated scenarios
-- Chromium, Firefox, and WebKit
-- 69 total cross-browser executions
-- GitHub Actions manual cross-browser run
+<h3>Limitations and Scope<br><img src="./assets/divider.svg" width="100%" alt=""></h3>
 
----
+- **Execution:** all current runtime checks remain `NOT_RUN`, including discovery, type checking, refusal behavior and live browser tests. The external demo is not established as an owner-controlled test environment. Read-only business-record intent is not proof of side-effect-free operations, including authentication and session activity.
+- **Safety:** the accepted static correction removed the prior raw diagnostic pipeline from the inspected source and added refusal/admission controls. Runtime confidentiality, startup/alternative execution routes and historical diagnostic copies remain unverified. F-R03-001 and F-R03-002 remain open safety findings; no full safety closure is claimed.
+- **CI:** the current tracked workflow is an inert manual placeholder with empty permissions and an always-disabled job. Repository-wide Actions suspension was historically operator-reported; effective policy and external automation are not independently established. Retain suspension; do not re-enable Actions or dispatch workflows.
+- **Coverage and reliability:** counts and historical reports are revision-specific. Mutable shared data, session availability, scoped component selectors, column indexes, and unequal synchronization/oracles limit conclusions. No fresh cross-browser stability, full HR coverage or production-readiness claim is made.
+- **Reproducibility:** installation, dependency advisory status, native report/trace/UI/server paths and alternate configs or output overrides are unverified or outside the admitted scope.
 
-## Prospective Offline Checks
+### Prospective Offline Checks
 
-Discovery, type checking, and runtime refusal verification are NOT_RUN for this revision. The commands below are defined for a separately approved controlled environment with pinned dependencies.
+**Reference only — not authorized for execution.** The accepted source defines discovery and type checking for a separately admitted controlled environment with pinned dependencies. Both checks and runtime refusal verification are `NOT_RUN`. The [original Prospective Offline Checks section](https://github.com/Yeromenko-Kateryna/orangehrm-e2e-qa-automation/blob/455f9d0f274cb198e87def23b57bc67e4da0ec30/README.md#prospective-offline-checks) retains the commands and detailed constraints. The archive is not an invitation to run them.
 
-```bash
-npm run discover
-npm run typecheck
-```
+### Historical Run
 
-Discovery is configured to list the 69 configured instances across three browser projects. Type checking is configured to check the source without emitting compiled files. The planned checks use no demo credentials, environment file, or browser installation.
+The [complete accepted technical README](https://github.com/Yeromenko-Kateryna/orangehrm-e2e-qa-automation/blob/455f9d0f274cb198e87def23b57bc67e4da0ec30/README.md) preserves the full coverage list, locator examples, historical shared-demo strategy, reported results and prospective offline checks. The version tag `v1.0.2` and historical documents retain earlier evidence, not current execution approval.
 
-`npm test` and the existing per-browser, UI, debug, and report scripts are configured to exit with `[R03:LIVE_EXECUTION_DISABLED]`. The checked-in Playwright config is designed to admit only the fixed discovery invocation. The retained specs use a fixture designed to refuse before acquiring a browser page. These controls were reviewed at source level, and their runtime behavior remains unverified.
+<details>
+<summary><strong>Technical controls and detailed historical verification</strong></summary>
 
-Native Playwright report, trace, UI, and server commands, alternate configs, and executable reporter or output overrides are unverified and outside the approved execution scope. Diagnostic changes were reviewed at source level. Confidentiality across execution routes and historical artifacts remains unverified.
+### Historical shared public demo strategy
 
----
+The original design aimed to avoid creating, modifying or deleting business records, run with one worker, authenticate each scenario independently, derive current lookup values, synchronize selected dynamic searches and avoid fixed counts or volatile personal values. These choices reduce some sources of fragility but do not establish authorized execution, confidentiality, isolation or absence of external side effects. The earlier exploration includes session instability, public load and transient server errors. Historical classification of observed environment risks does not independently establish the cause of every failure.
 
-## GitHub Actions
+The detailed [Test Plan](./docs/test-plan.md), [Manual Test Cases](./docs/test-cases.md) and [Locator Notes](./docs/locator-notes.md) preserve the design rationale. Accessible locators are preferred; custom `.oxd-*` component selectors and positional table-column indexes are used where the inspected UI lacks a suitable accessible relationship. Data-dependent skips express preconditions, not universal protection against vacuous passes or unrelated failures.
 
-Static review found an inert manual workflow with empty token permissions and a disabled job. No fresh CI execution was performed for this revision. The repository-wide Actions setting was observed disabled on 7 December 2026.
+### Source-level execution restrictions
 
----
+| Source boundary | Retained control at 455f9d0 |
+| --- | --- |
+| Package scripts | Test, browser-specific, UI, debug and report scripts configured to refuse with `[R03:LIVE_EXECUTION_DISABLED]`. |
+| Playwright config | Checks launcher, working directory, arguments, startup overrides and exec arguments before loading Playwright; designed for a fixed list-only invocation. |
+| Shared test fixture and login helper | Refusal before requesting the original page fixture; login helper begins with a refusal. |
+| Diagnostics | List reporter; trace, screenshot, video and Git-info capture disabled in the inspected config. |
+| GitHub Actions | Manual dispatch definition with empty permissions and job condition `false`; repository-wide suspension to be retained. |
 
-## QA Documentation
+These are source observations, not proof of effective runtime containment. Native Playwright report, trace, UI and server commands, alternate configurations and executable reporter/output overrides are outside the approved scope. No special verification runner is authorized. The prior 8 December 2026 bounded static publication was accepted with limitations; operator-reported Actions-disabled observations and independent source/CI metadata checks did not establish continuous suspension or effective confidentiality. All 13 original findings remain open or tracked, including both safety P0s. No new technical closure is implied by this presentation.
 
-These pages preserve historical project evidence. Commands documented there are outside the current execution scope.
+### Historical evidence boundaries
 
-### [Test Plan](docs/test-plan.md)
+| Revision | Evidence and limits |
+| --- | --- |
+| [1322ef0](https://github.com/Yeromenko-Kateryna/orangehrm-e2e-qa-automation/commit/1322ef0edf08de9d8f5e1f27a9638bd462980e3f) | Repository-reported 63 passed, 6 skipped, 0 failed/flaky across three browsers. Native cross-browser run identity/date unconfirmed. |
+| [f0c9add](https://github.com/Yeromenko-Kateryna/orangehrm-e2e-qa-automation/commit/f0c9addcb01a5b022da7703b6319ebd716898f33) | Two historical CI runs on 27 August 2026; job conclusions available, native logs unavailable, zero accessible artifact records in prior audit. Exact counts/retries unknown. Material source differences from 1322ef0 prevent transferring its totals. |
+| [455f9d0](https://github.com/Yeromenko-Kateryna/orangehrm-e2e-qa-automation/commit/455f9d0f274cb198e87def23b57bc67e4da0ec30) | Accepted static corrective revision, source and publication reviewed with limitations. Discovery, type checking, refusal verification, live runtime and fresh CI not run. |
 
-Project scope, strategy, risks, environment constraints, automation approach, and traceability.
+</details>
 
-### [QA Summary Report](docs/qa-summary-report.md)
+<h3>About This Portfolio<br><img src="./assets/divider.svg" width="100%" alt=""></h3>
 
-Final execution results, coverage status, skip rationale, quality assessment, and project conclusion.
+Personal learning project developed with substantial AI assistance, presented with revision-specific evidence and explicit limitations.
 
-### [Exploration Log](docs/exploration-log.md)
+**Kateryna Yeromenko** · Junior QA Engineer / Test Automation
 
-Exploratory sessions, confirmed observations, investigated behavior, and execution evidence.
-
-### [Manual Test Cases](docs/test-cases.md)
-
-Twenty-four prioritized cases with preconditions, steps, expected results, and automation status.
-
-### [Locator Notes](docs/locator-notes.md)
-
-Locator decisions, component behavior, synchronization findings, and stable Playwright examples.
-
----
-
-## Quality Practices Demonstrated
-
-- Risk-based test prioritization
-- Read-only testing in a mutable shared environment
-- Functional regression coverage across four product areas
-- Historical cross-browser execution in Chromium, Firefox, and WebKit
-- Reusable test helpers without over-engineering
-- Stable, scoped locator selection
-- Dynamic current-state test-data handling
-- Response-based synchronization with UI-focused assertions
-- Explicit and evidence-backed skip conditions
-- Manual and automated test traceability
-- TypeScript type-check configuration
-
----
-
-## What I Learned
-
-- How to design end-to-end UI automation for a shared and changing public environment
-- How to select stable Playwright locators for custom OrangeHRM controls
-- How to organize tests by product feature and reuse only genuinely repeated workflows
-- How to derive expected values from the current application state instead of hard-coding volatile data
-- How to synchronize UI validation with dynamic application responses
-- How to distinguish product behavior from environment instability
-- How to use explicit skips for missing test preconditions without concealing failures
-- How to configure the same suite for Chromium, Firefox, and WebKit
-- How to connect exploratory findings, risks, manual cases, automated tests, and final reporting
-
----
-
-## Project Status
-
-The project is intended for source inspection, test-design review, and documentation review. The version tag `v1.0.2` and linked QA documentation retain historical project evidence.
-
----
-
-## Author
-
-Kateryna Yeromenko
-
-GitHub: [Yeromenko-Kateryna](https://github.com/Yeromenko-Kateryna)
+[Back to the QA portfolio](https://github.com/Yeromenko-Kateryna)
