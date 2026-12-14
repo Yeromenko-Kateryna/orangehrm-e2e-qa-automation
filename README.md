@@ -4,9 +4,7 @@
 
 <h3>Project Overview<br><img src="./assets/divider.svg" width="100%" alt=""></h3>
 
-How can a UI test suite validate business workflows when shared records, lookup values and available results can change between interactions?
-
-This personal learning project uses Playwright and TypeScript to design tests for the external OrangeHRM HR management demo. It connects exploratory observations, prioritized manual cases, feature-based automation and historical cross-browser evidence across Login and Session, Admin User Management, PIM Employee List and Leave List.
+Shared records and lookup values can change between interactions in the external OrangeHRM demo. This project uses Playwright and TypeScript to document how that affects test design for Login and Session, Admin User Management, PIM Employee List and Leave List. It includes exploratory observations, prioritized manual cases, automated scenario definitions and historical cross-browser evidence.
 
 **Showcase scope:** Supporting, non-executable code-and-evidence case study at the accepted technical revision [455f9d0](https://github.com/Yeromenko-Kateryna/orangehrm-e2e-qa-automation/commit/455f9d0f274cb198e87def23b57bc67e4da0ec30). The current source contains execution-refusal controls; their runtime behavior is not verified. Do not execute project commands, access the demo for testing, install dependencies, configure credentials, re-enable Actions or dispatch workflows under this showcase scope. Execution remains suspended pending separate authorization and admission.
 
@@ -90,13 +88,13 @@ Historical documentation is provided for inspection. Its instructions, former qu
 
 `Playwright` · `TypeScript` · `Node.js 24` (declared range) · `Chromium` · `Firefox` · `WebKit` · `GitHub Actions` (historical / inert current workflow)
 
-Feature-based specs, shared helpers, scoped locators, conditional data preconditions and manual-to-automation traceability. The presence of a lockfile, browser definitions and configured checks does not establish a reproducible installation.
+Feature-based specs use shared helpers, scoped locators and data-dependent preconditions, with traceability to manual test cases. Installation reproducibility remains unverified.
 
 <h3>Limitations and Scope<br><img src="./assets/divider.svg" width="100%" alt=""></h3>
 
 - **Execution:** all current runtime checks remain `NOT_RUN`, including discovery, type checking, refusal behavior and live browser tests. The external demo is not established as an owner-controlled test environment. Read-only business-record intent is not proof of side-effect-free operations, including authentication and session activity.
 - **Safety:** the accepted static correction removed the prior raw diagnostic pipeline from the inspected source and added refusal/admission controls. Runtime confidentiality, startup/alternative execution routes and historical diagnostic copies remain unverified. F-R03-001 and F-R03-002 remain open safety findings; no full safety closure is claimed.
-- **CI:** the current tracked workflow is an inert manual placeholder with empty permissions and an always-disabled job. Repository-wide Actions suspension was historically operator-reported; effective policy and external automation are not independently established. Retain suspension; do not re-enable Actions or dispatch workflows.
+- **CI:** the tracked workflow is an inert manual placeholder with empty permissions and an always-disabled job. The 14 December 2026 administrative preflight recorded repository-wide Actions disabled. Continuous suspension and external automation remain unverified. Keep Actions disabled and do not dispatch workflows.
 - **Coverage and reliability:** counts and historical reports are revision-specific. Mutable shared data, session availability, scoped component selectors, column indexes, and unequal synchronization/oracles limit conclusions. No fresh cross-browser stability, full HR coverage or production-readiness claim is made.
 - **Reproducibility:** installation, dependency advisory status, native report/trace/UI/server paths and alternate configs or output overrides are unverified or outside the admitted scope.
 
